@@ -8,9 +8,16 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <header class="container">
-    <h1>Fibonacci Retracement & Analisis Kompleksitas Algoritma</h1>
-    <p>Studi Kasus Pasar Saham (Yahoo Finance / Kaggle Stock Market Dataset) — Rekursif Naif $O(2^n)$ vs Iteratif $O(n)$</p>
+  <header class="hero">
+    <div class="container">
+      <div class="badges">
+        <span class="badge">Tugas Besar AKA</span>
+        <span class="badge badge-blue">Iteratif O(n)</span>
+        <span class="badge badge-red">Rekursif Naif O(2<sup>n</sup>)</span>
+      </div>
+      <h1>Fibonacci Retracement & Analisis Kompleksitas Algoritma</h1>
+      <p>Studi Kasus Pasar Saham (Yahoo Finance / Kaggle Stock Market Dataset) — Rekursif Naif O(2<sup>n</sup>) vs Iteratif O(n)</p>
+    </div>
   </header>
 
   <main class="container grid">
@@ -33,9 +40,9 @@
 
       <label for="algoMode">Mode Eksekusi Algoritma</label>
       <select id="algoMode">
-        <option value="both">Bandingkan Keduanya (Iteratif & Rekursif)</option>
+        <option value="both">Bandingkan Keduanya (O(n) & O(2ⁿ))</option>
         <option value="iterative">Iteratif Saja — O(n)</option>
-        <option value="recursive">Rekursif Naif Saja — O(2^n)</option>
+        <option value="recursive">Rekursif Naif Saja — O(2ⁿ)</option>
       </select>
 
       <label for="inputSize">Input Size / Indeks Fibonacci (n)</label>
