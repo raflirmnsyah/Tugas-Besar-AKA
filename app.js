@@ -1,10 +1,8 @@
-// 1. Algoritma Fibonacci Rekursif Naif - Kompleksitas Waktu O(2^n)
 function fibRecursive(n) {
   if (n <= 1) return n;
   return fibRecursive(n - 1) + fibRecursive(n - 2);
 }
 
-// 2. Algoritma Fibonacci Iteratif - Kompleksitas Waktu O(n)
 function fibIterative(n) {
   if (n <= 1) return n;
   let prev2 = 0;
@@ -17,7 +15,6 @@ function fibIterative(n) {
   return prev1;
 }
 
-// Mengukur waktu eksekusi dalam milidetik (ms) menggunakan performance.now()
 function measureExecution(fn, n) {
   const start = performance.now();
   const result = fn(n);
@@ -28,7 +25,6 @@ function measureExecution(fn, n) {
   };
 }
 
-// Menghitung level Fibonacci Retracement (uptrend: High - (High - Low) * ratio)
 function calculateRetracementLevels(high, low) {
   const diff = high - low;
   const levels = [
@@ -130,7 +126,6 @@ function renderChart(labels, iterTimes, recTimes) {
   });
 }
 
-// Parse CSV dari Kaggle / Yahoo Finance untuk mencari High tertinggi dan Low terendah
 document.getElementById("csvFile").addEventListener("change", (event) => {
   const file = event.target.files[0];
   if (!file) return;
@@ -241,5 +236,4 @@ document.getElementById("btnBenchmark").addEventListener("click", () => {
   renderChart(labels, iterSeries, recSeries);
 });
 
-// Inisialisasi awal saat halaman dibuka
 renderRetracementTable(165.0, 149.2);
