@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fibonacci Retracement & Analisis Kompleksitas AKA</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="container">
+    <h1>Fibonacci Retracement & Analisis Kompleksitas Algoritma</h1>
+    <p>Studi Kasus Pasar Saham (Yahoo Finance / Kaggle Stock Market Dataset) — Rekursif Naif $O(2^n)$ vs Iteratif $O(n)$</p>
+  </header>
+
+  <main class="container grid">
+    <!-- Panel Input -->
+    <section class="card">
+      <h2>1. Pengaturan Input & Algoritma</h2>
+
+      <label for="csvFile">Upload CSV Saham (Opsional, format Kaggle/Yahoo Finance)</label>
+      <input type="file" id="csvFile" accept=".csv" />
+
+      <div class="row">
+        <div>
+          <label for="swingHigh">Swing High ($)</label>
+          <input type="number" id="swingHigh" step="0.01" value="165.00" />
+        </div>
+        <div>
+          <label for="swingLow">Swing Low ($)</label>
+          <input type="number" id="swingLow" step="0.01" value="149.20" />
+        </div>
+      </div>
+
+      <label for="algoMode">Mode Eksekusi Algoritma</label>
+      <select id="algoMode">
+        <option value="both">Bandingkan Keduanya (Iteratif & Rekursif)</option>
+        <option value="iterative">Iteratif Saja — O(n)</option>
+        <option value="recursive">Rekursif Naif Saja — O(2^n)</option>
+      </select>
+
+      <label for="inputSize">Input Size / Indeks Fibonacci (n)</label>
+      <input type="number" id="inputSize" min="1" max="40" value="25" />
+      <small class="hint">Saran untuk uji rekursif langsung di browser: 1 s.d. 35 agar tidak terlalu lama.</small>
+
+      <label for="benchmarkSizes">Ukuran Input Benchmark (pisahkan dengan koma)</label>
+      <input type="text" id="benchmarkSizes" value="1, 5, 10, 15, 20, 25, 30" />
+
+      <div class="actions">
+        <button id="btnRun" class="btn-primary">Jalankan & Hitung Retracement</button>
+        <button id="btnBenchmark" class="btn-secondary">Jalankan Benchmark Grafik</button>
+      </div>
+    </section>
+
+    <!-- Panel Level Retracement -->
+    <section class="card">
+      <h2>2. Level Fibonacci Retracement</h2>
+      <div id="fibSummary" class="summary"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Level (%)</th>
+            <th>Rasio</th>
+            <th>Harga Retracement ($)</th>
+          </tr>
+        </thead>
+        <tbody id="fibTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Panel Tabel Running Time -->
+    <section class="card full-width">
+      <h2>3. Tabel Perbandingan Running Time (Iteratif vs Rekursif)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Input Size (n)</th>
+            <th>Nilai Fib(n)</th>
+            <th>Iteratif O(n) (ms)</th>
+            <th>Rekursif O(2^n) (ms)</th>
+            <th>Selisih / Perbandingan</th>
+          </tr>
+        </thead>
+        <tbody id="timeTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Panel Grafik Running Time -->
+    <section class="card full-width">
+      <h2>4. Visualisasi Grafik Running Time</h2>
+      <canvas id="runtimeChart" height="110"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
